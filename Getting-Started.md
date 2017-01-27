@@ -124,4 +124,120 @@ public class Customer {
 
 ```
 
-You got it, it's very JPA similar, @Entity annotating the class defines an entity class (persisted as Table). The @Id annotation defines the primary key field generated automatically (auto generated) thanks to @Sequence. That's it.  This will create a 
+You got it, it's very JPA similar, @Entity annotating the class defines an entity class (persisted as Table). The @Id annotation defines the primary key field generated automatically (auto generated) thanks to @Sequence. That's it.  This will create a Table named "CUSTOMER" with 3 columns CUSTOMER_ID as integer, NAME as VARCHAR(255) and BIRTH_DATE as DATE. A good practice is to add @Main annotation on the "name" field for defining the main field of the entity (UPA can define only on Main field per class). If several fields are "important" to consider, they may use @Summary instead of @Main. One can also add some restriction to the field (maximum length perhaps) using @Field annotation.
+
+An example is given here after. 
+
+``` java
+
+package net.vpc.upa.tutorial.model;
+import net.vpc.upa.*;
+import net.vpc.upa.config.*;
+ 
+@Entity
+public class Customer {
+ 
+    @Id @Sequence
+    private int customerId;
+    @Main @Field(max = "50")
+    private String name;
+    @Summary
+    private java.sql.Date birthDate;
+ 
+    public int getCustomerId() {
+        return customerId;
+    }
+ 
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
+    }
+ 
+    public String getName() {
+        return name;
+    }
+ 
+    public void setName(String name) {
+        this.name = name;
+    }
+ 
+    public java.sql.Date getBirthDate() {
+        return birthDate;
+    }
+ 
+    public void setBirthDate(java.sql.Date birthDate) {
+        this.birthDate = birthDate;
+    }
+ 
+    @Override
+    public String toString() {
+        return "Customer{" + "customerId=" + customerId + ", name=" + name + ", birthDate=" + birthDate + '}';
+    }
+   
+}
+
+```
+
+## Persistence context usage
+The last thing to consider for this "Getting Started" is to access to the database and add/remove information. This is actually done using a "PersistenceUnit". UPA supports multiple "PersistenceUnits" but one only is defined as "default" in execution context. It is retrievable using the UPA.getPErsistenceUnit() method.
+### Add Customer
+To add a customer, here is the simplest example
+``` java
+public void saveCustomer(Customer customer) {
+    UPA.getPersistenceUnit().persist(customer);
+}
+```
+### Update Customer
+To update a customer, here is the simplest example
+``` java
+public void saveCustomer(Customer customer) {
+    UPA.getPersistenceUnit().merge(customer);
+}
+```
+### Delete Customer
+To delete a customer, here is the simplest example
+``` java
+public void saveCustomer(Customer customer) {
+    UPA.getPersistenceUnit().remove(customer);
+}
+```
+
+### Search for Customers
+To search for all customers
+``` java
+public List<Customer> findAllCustomers() {
+    PersistenceUnit pu=UPA.getPersistenceUnit();
+    return pu.createQueryBuilder(Customer.class)
+           .getEntityList();
+}
+```
+
+To search for customers by name
+``` java
+public List<Customer> findCustomers(Customer prototype) {
+    return UPA.getPersistenceUnit()
+    .createQueryBuilder(Customer.class)
+    .setPrototype(prototype)
+    .getEntityList();
+}
+```
+
+
+To search for customers by prototype
+``` java
+public List<Customer> findCustomers(Customer prototype) {
+    return UPA.getPersistenceUnit()
+    .createQueryBuilder(Customer.class)
+    .setPrototype(prototype)
+    .getEntityList();
+}
+```
+ 
+
+Retrieve all ids of customer is as simple as follows. Native Query will not be spoiled with retrieval of other columns.  
+``` java
+public List<String> findIdListNames() {
+    return UPA.getPersistenceUnit()
+    .createQuery("Select c from Customer c")
+    .getIdList();
+}
+``` 
