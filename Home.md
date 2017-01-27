@@ -3,25 +3,6 @@ Welcome to the upa wiki!
 # UPA Presentation
 Unstructured Persistence API, referred to as UPA, is a genuine effort to raise programming language frameworks managing relational data in applications using Java Platform, Standard Edition and Java Platform, Enterprise Edition and Dot Net Framework equally to the next level of handling ORM for mutable data structures. UPA is intended to provide a solid reflection mechanisms to the mapped data structures while affording to make changes at runtime of those data structures. Besides, UPA has learned considerably of the leading ORM (JPA, Hibernate/NHibernate, MyBatis and Entity Framework to name a few) failures to satisfy very common even known to be trivial requirement in enterprise applications. UPA claims to be a better tool when used in critical conditions for the following reasons:
 
-## Common Features
-### Vendor Neural Persistence Layer
-UPA helps you build a persistence layer that is vendor neutral and any persistence provider can be used. Although, UPA provides a reference implementation that is particularly performant and ready to use.
-### Pluggable Providers
-UPA supports pluggable, third party persistence providers as it is defined as an API with a reference implementation
-### Inside/Outside containers
- UPA application can run outside the container also. So, developers can use UPA capabilities in desktop applications also.
-### Annotations based meta-data
-No need to write deployment descriptors. Annotations based meta-data very similar of JPA’s are supported Besides, annotations defaults can be used in model class, which saves a lot of development time
-### Standardized ORM
- Provides clean, easy, and standardized object-relational mapping
-### Query language
-UPQL is very powerfully query language provided by UPA providing abstraction layer over the persistence model. UPQL makes it possible to avoid specific RDBMS dialects.
-Model generation
-UPA application can also be configured to generate database schema based on persistence model
-### Portability
-It is also very easy to switch to most performing persistence provider. You can easily move to any commercial persistence providers when needed
-### Intuitive
-UPA is very simple to apprehend for developers that have already worked especially with JPA and JPA annotations.
 ## Unique Features
 ### Reflexion API
 Large applications need better reflexion mechanisms to handle general purpose use cases. This feature enables developers to be aware of used data model at runtime : entities, fields, datatypes, ...
@@ -49,3 +30,22 @@ UPA supports all common data types, besides it provides a portable manner to ext
 UPA is designed to work with major Object Oriented languages although the very first implementation it provides is with Java(c) and C# (c). Design consideration imposes some restrictions to language advanced features but provides betted concepts understanding, a cleaner implementation and perhaps makes it more intuitive at its usag.
 ### Soft learning curve
 UPA provide better performance and a softer learning curve, we have made the choice to make UPQL nearer to SQL than to JPQL. UPA have also native support of views defined using the very same UPQL language
+## Common Features
+### Vendor Neural Persistence Layer
+UPA helps you build a persistence layer that is vendor neutral and any persistence provider can be used. Although, UPA provides a reference implementation that is particularly performant and ready to use.
+### Pluggable Providers
+UPA supports pluggable, third party persistence providers as it is defined as an API with a reference implementation
+### Inside/Outside containers
+ UPA application can run outside the container also. So, developers can use UPA capabilities in desktop applications also.
+### Annotations based meta-data
+No need to write deployment descriptors. Annotations based meta-data very similar of JPA’s are supported Besides, annotations defaults can be used in model class, which saves a lot of development time
+### Standardized ORM
+ Provides clean, easy, and standardized object-relational mapping
+### Query language
+UPQL is very powerfully query language provided by UPA providing abstraction layer over the persistence model. UPQL makes it possible to avoid specific RDBMS dialects.
+Model generation
+UPA application can also be configured to generate database schema based on persistence model
+### Portability
+It is also very easy to switch to most performing persistence provider. You can easily move to any commercial persistence providers when needed
+### Intuitive
+UPA is very simple to apprehend for developers that have already worked especially with JPA and JPA annotations.
