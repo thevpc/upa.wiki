@@ -1,4 +1,3 @@
-# Example 1
 UPA make it very simple to retrieve a single column too. 
 ``` java
 public List<String> findCustomerNames() {
