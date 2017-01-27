@@ -1,3 +1,14 @@
+
+To search for customers by name
+``` java
+public List<Customer> findCustomers(Customer prototype) {
+    return UPA.getPersistenceUnit()
+    .createQueryBuilder(Customer.class)
+    .setPrototype(prototype)
+    .getEntityList();
+}
+```
+
 UPA make it very simple to retrieve a single column too. 
 ``` java
 public List<String> findCustomerNames() {
