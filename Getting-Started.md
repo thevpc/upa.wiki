@@ -211,28 +211,6 @@ public List<Customer> findAllCustomers() {
 }
 ```
 
-To search for customers by name
-``` java
-public List<Customer> findCustomers(Customer prototype) {
-    return UPA.getPersistenceUnit()
-    .createQueryBuilder(Customer.class)
-    .setPrototype(prototype)
-    .getEntityList();
-}
-```
-
-
-To search for customers by prototype
-``` java
-public List<Customer> findCustomers(Customer prototype) {
-    return UPA.getPersistenceUnit()
-    .createQueryBuilder(Customer.class)
-    .setPrototype(prototype)
-    .getEntityList();
-}
-```
- 
-
 Retrieve all ids of customer is as simple as follows. Native Query will not be spoiled with retrieval of other columns.  
 ``` java
 public List<String> findIdListNames() {
