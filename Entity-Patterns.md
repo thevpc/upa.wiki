@@ -1,6 +1,7 @@
 TO.DO
-
-### @View
+### @Entity
+### @Partial
+### @View1
 ### @UnionEntity
 ### @Singleton
 ### @Hierarchy
