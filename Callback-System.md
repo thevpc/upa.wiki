@@ -30,5 +30,18 @@ public class TrackingSupport  {
 }
 ```
 
-# Callback types
+# Definition Callback System
 ## @OnPreCreate and @OnCreate
+
+## @OnPreAlter and @OnAlter
+
+## @OnPreDrop and @OnDrop
+
+## @OnPreInitialize and @OnInitialize
+
+# Data Callback System
+# @OnPrePersist and  @OnPersist
+# @OnPreUpdate and  @OnUpdate
+# @OnPreUpdateFormula and OnUpdateFormula
+# @OnPreRemove and @OnRemove
+# @OnPreReset and @OnReset
