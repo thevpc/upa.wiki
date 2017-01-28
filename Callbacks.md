@@ -2,8 +2,8 @@ UPA is very feature rich for what concerns callbacks The following examples show
 
 ``` java
 @Callback
-public class TrackingSupport extends DefinitionListenerAdapter implements EntityDefinitionListener {
-    @Override
+public class TrackingSupport  {
+    @OnCreate
     public void entityAdded(EntityDefinitionEvent event) {
         if (event.isAfter()) {
             Entity entity = event.getEntity();
