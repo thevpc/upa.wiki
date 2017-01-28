@@ -22,9 +22,9 @@ Session s = sm.openSession();
  
 //start Definition Transaction
 sm.beginStructureModification();
-Entity entityManager = sm.getEntity("Client");
+Entity entity = sm.getEntity("Client");
 //add Field named "contactName" to the class Client
-entityManager.addField("contactName", null, null,null, StringType.DEFAULT);
+entity.addField("contactName", null, null,null, StringType.DEFAULT);
 //commit Definition Transaction
 sm.commitStructureModification();
  
@@ -35,17 +35,17 @@ PersistenceGroup cat = UPA.getContext().addPersistenceGroup("mycat");
 PersistenceUnit sm = cat.addPersistenceUnit("manual");
  
 //create instance from Entity Manager
-Client c = entityManager.createEntity();
+Client c = entity.createEntity();
  
 //generate id (Primary key is not a sequence,
-//but UPA is still able to suggest and Id
-int key = entityManager.nextId();
+//but UPA is still able to suggest an Id
+int key = entity.nextId();
 c.setId(key);
  
 c.setFirstName("Hammadi");
 sm.beginTransaction(TransactionType.REQUIRED);
 //insert the instance
-sm.insert(c);
+sm.persist(c);
  
 //use typeless/unstructured Record to retrieve added fields
 Record found0 = sm.createQueryBuilder(Client.class)
@@ -53,20 +53,21 @@ Record found0 = sm.createQueryBuilder(Client.class)
 log.info("Found " + found0);
 found0.setString("contactName", "Alia");
  
-Client c2 = entityManager.getConverter().recordToEntity(found0);
+Client c2 = entity.getConverter().recordToEntity(found0);
  
  
-sm.update(c2);
+sm.merge(c2);
  
 Record found = sm.createQueryBuilder(Client.class)
         .setId(key).getRecord();
  
  
-sm.delete(key);
+sm.remove(RemoveOptions.byId(key));
  
 found = sm.createQueryBuilder(Client.class)
     .setId(key).getRecord();
- 
+ //none found  actually
+
 sm.commitTransaction();
 s.close();
 
