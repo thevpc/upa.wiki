@@ -1,5 +1,5 @@
 Sequences & formulas are a couple of concepts that helps generating values for Entity fields in UPA.
-Sequences are generated value for incremental values, formulas or any other type of generated values.
+Sequences are generated values for incremental values, formulas for any other type of generated values.
 #Sequences
 Their trivial usage of Sequences is in IDs. Sequence ids are are implemented as auto increment primary keys. Sequences are defined using the simple @Sequence annotation.
 ``` java
