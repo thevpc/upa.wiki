@@ -60,7 +60,7 @@ The configuration file named "upa.xml" and stored under "/META-INF/upa.xml" (und
 
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
-<upa version="1.0">
+<upa xmlns="http://github.com/thevpc/upa/upa-1.0.xsd" version="1.0">
             <connection>
                 <connectionstring>
                     derby:embedded//localhost/upatutorial;structure=create;username=me;password=never
