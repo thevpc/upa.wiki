@@ -3,7 +3,7 @@ upa.xml XSD format (version 1.0) referred to as [http://github.com/thevpc/upa/up
 Here after a **very bloated ** upa.xml example
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
-<upa version="1.0">
+<upa xmlns="http://github.com/thevpc/upa/upa-1.0.xsd" version="1.0">
     <persistenceGroup name="main" autoScan="true">
         <persistenceUnit name="main" start="true" autoScan="true">
             <connection userName="me" password="never" structure="create" enabled="true" connectionString="">
@@ -97,9 +97,9 @@ Here after a **very bloated ** upa.xml example
     </rootConnectionString>
 
     <include failSafe="true">
-        <url value="http://localhost/example-app/upa.xml" failSafe="true"/>
-        <resource value="/example-app/upa.xml" failSafe="true"/>
-        <file value="/example-app/upa.xml" failSafe="true"/>
+        <url path="http://localhost/example-app/upa.xml" failSafe="true"/>
+        <resource path="/example-app/upa.xml" failSafe="true"/>
+        <file path="/example-app/upa.xml" failSafe="true"/>
         <default>
             <!-- this is a fallback if no config is loadable -->
             <persistenceGroup name="main">
