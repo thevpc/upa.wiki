@@ -1,7 +1,38 @@
 # Concept Items
-UPA defines several structuring concept items. These concepts help organizing both data and inter-modules dependencies in a multi-module/plugin-based applications.
+UPA defines several structuring concept items. These concepts help organizing both data and inter-modules dependencies in a multi-tenant/multi-module/plugin-based applications.
+
+``` pre
+<PersistenceGroup> Application Namespace
+   |
+   -----<PersistenceUnit> Datasource Namespace 
+           |
+           ----- <Package> Module
+                    |
+                    ----- <Package> Sub Module
+                    |
+                    ----- <Entity> Entity
+                             |
+                             ----- <Section> Fields Section
+                             |        |
+                             |        ----- <Section> Sub Fields Section
+                             |        |
+                             |        ----- <CompundField> Compund Field
+                             |        |        |
+                             |        |        ----- <Field> Primitive Field
+                             |        |
+                             |        ----- <Field> Field
+                             |
+                             ----- <CompundField> Compund Field
+                             |        |
+                             |        ----- <Field> Primitive Field
+                             |
+                             ----- <Field> Field
+```
+
+
+
 ## PersistenceGroup
-A PersistenceGrouup represents mainly an application or more specifically an application namespace for multi-tenant applications.I handles a collection of PersistenceUnit objects bound to an Application SecurityManager and an Application SessionManager. Hence all PersisteceUnits in the same PersistenceGroup share the very same security and session tracking mechanisms.  
+A PersistenceGrouup represents mainly an application or more specifically an application namespace for multi-tenant applications. It handles a collection of PersistenceUnit objects bound to an Application SecurityManager and an Application SessionManager. Hence all PersisteceUnits in the same PersistenceGroup share the very same security and session tracking mechanisms.
 ## PersistenceUnit
 A Persistence Unit is an object representation a Data Source. It handles object definitions and data access as well. It is also responsible for managing connections to that datasource. PersistenceUnit(s) manage Packages,Entities, Relations, Indexes and Triggers.
 ## Package
