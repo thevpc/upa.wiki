@@ -3,13 +3,13 @@ The very first example we are discussing is to use UPA in a maven based java app
 The very fist thing to do is to create your maven pom.xml and add the following dependencies :
 ```xml
 <dependency>
-    <groupid>net.vpc.upa</groupid>
-    <artifactid>upa-api</artifactid>
+    <groupId>net.vpc.upa</groupId>
+    <artifactId>upa-api</artifactId>
     <version>1.2.0.31</version>
 </dependency>
 <dependency>
-    <groupid>net.vpc.upa</groupid>
-    <artifactid>upa-impl</artifactid>
+    <groupId>net.vpc.upa</groupId>
+    <artifactId>upa-impl</artifactId>
     <version>1.2.0.31.0</version>
 </dependency>
 ```
@@ -17,8 +17,8 @@ If you are willing to use UPA in a Web application context, perhaps the easiest 
 
 ```xml
 <dependency>
-    <groupid>net.vpc.upa</groupid>
-    <artifactid>upa-web</artifactid>
+    <groupId>net.vpc.upa</groupId>
+    <artifactId>upa-web</artifactId>
     <version>1.1.0.0.0</version>
 </dependency>
 ```
