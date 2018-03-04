@@ -5,12 +5,12 @@ The very fist thing to do is to create your maven pom.xml and add the following 
 <dependency>
     <groupId>net.vpc.upa</groupId>
     <artifactId>upa-api</artifactId>
-    <version>1.2.0.31</version>
+    <version>1.2.0.41</version>
 </dependency>
 <dependency>
     <groupId>net.vpc.upa</groupId>
     <artifactId>upa-impl</artifactId>
-    <version>1.2.0.31.0</version>
+    <version>1.2.0.41.1</version>
 </dependency>
 ```
 If you are willing to use UPA in a Web application context, perhaps the easiest way to start with is to add the following dependency (note that not other considerations are ever required to distinguish between Web Managed and non Managed contexts.
@@ -182,21 +182,21 @@ The last thing to consider for this "Getting Started" is to access to the databa
 ### Add Customer
 To add a customer, here is the simplest example
 ``` java
-public void saveCustomer(Customer customer) {
+public void createCustomer(Customer customer) {
     UPA.getPersistenceUnit().persist(customer);
 }
 ```
 ### Update Customer
 To update a customer, here is the simplest example
 ``` java
-public void saveCustomer(Customer customer) {
+public void updateCustomer(Customer customer) {
     UPA.getPersistenceUnit().merge(customer);
 }
 ```
 ### Delete Customer
 To delete a customer, here is the simplest example
 ``` java
-public void saveCustomer(Customer customer) {
+public void removeCustomer(Customer customer) {
     UPA.getPersistenceUnit().remove(customer);
 }
 ```
@@ -205,11 +205,20 @@ public void saveCustomer(Customer customer) {
 To search for all customers
 ``` java
 public List<Customer> findAllCustomers() {
-    PersistenceUnit pu=UPA.getPersistenceUnit();
-    return pu.createQueryBuilder(Customer.class)
-           .getEntityList();
+    return UPA.getPersistenceUnit().findAll();
 }
 ```
+### Search for Customers
+To search for all customers by name
+``` java
+public List<Customer> findAllCustomersByName(String name) {
+    PersistenceUnit pu=UPA.getPersistenceUnit();
+    return pu.createQueryBuilder(Customer.class)
+           .byField("name",name)
+           .getResultList();
+}
+```
+
 
 Retrieve all ids of customer is as simple as follows. Native Query will not be spoiled with retrieval of other columns.  
 ``` java
