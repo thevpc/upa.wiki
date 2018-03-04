@@ -13,7 +13,7 @@ UPA make it very simple to retrieve a single column too.
 ``` java
 public List<String> findCustomerNames() {
     return UPA.getPersistenceUnit()
-    .createQuery("Select name from Customer order by name asc")
+    .createQuery("Select name from Customer c order by c.name asc")
     .getValueList(0);
 }
 ```
