@@ -15,16 +15,25 @@ public class TrackingSupport  {
         
             Entity entity = event.getEntity();
             Section tracking = entity.addSection("Tracking");
-            tracking.addField("creationDate", null, null, TimestampType.DEFAULT)
-                    .setInsertFormula("currentTimestamp()");
-            tracking.addField("creationUser", null, null, StringType.DEFAULT)
-                    .setInsertFormula("currentUser()");
-            tracking.addField("modificationDate", null, null, TimestampType.DEFAULT)
-                    .setFormula("currentTimestamp()");
-            tracking.addField("modificationUser", null, null, StringType.DEFAULT)
-                    .setFormula("currentUser()");
-            tracking.addField("revision", null, 0L, LongType.DEFAULT)
-                    .setUpdateFormula("revision+1");
+        tracking.addField(new DefaultFieldBuilder().setName("creationDate")
+                          .setDataType(TimestampType.DEFAULT)
+                          .setPersistFormula("currentTimestamp()"));
+
+        tracking.addField(new DefaultFieldBuilder().setName("creationUser")
+                          .setDataType(StringType.DEFAULT)
+                          .setPersistFormula("currentUser()"));
+
+        tracking.addField(new DefaultFieldBuilder().setName("modificationDate")
+                          .setDataType(TimestampType.DEFAULT)
+                          .setFormula("currentTimestamp()"));
+
+        tracking.addField(new DefaultFieldBuilder().setName("modificationUser")
+                          .setDataType(StringType.DEFAULT)
+                          .setFormula("currentUser()"));
+
+        tracking.addField(new DefaultFieldBuilder().setName("revision")
+                         .setDefaultObject(0L).setDataType(LongType.DEFAULT)
+                         .setUpdateFormula("revision+1"));
         
     }
 }
