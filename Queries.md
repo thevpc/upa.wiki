@@ -4,8 +4,8 @@ To search for customers by name
 public List<Customer> findCustomers(Customer prototype) {
     return UPA.getPersistenceUnit()
     .createQueryBuilder(Customer.class)
-    .setPrototype(prototype)
-    .getEntityList();
+    .byPrototype(prototype)
+    .getResultList();
 }
 ```
 
@@ -24,8 +24,8 @@ Search customer by prototype
 public List<Customer> findCustomers(Customer prototype) {
     return UPA.getPersistenceUnit()
     .createQueryBuilder(Customer.class)
-    .setPrototype(prototype)
-    .getEntityList();
+    .byPrototype(prototype)
+    .getResultList();
 }
 ``` 
 Here is an example of how to retrieve any other type. 
@@ -59,6 +59,6 @@ public static class Header {
 public List<Header> findCustomerHeaders() {
     return UPA.getPersistenceUnit()
     .createQuery("Select c.id code, c.name label from Client c order by c.name")
-    .getTypeList(Header.class);
+    .getResultList(Header.class);
 }
 ``` 
