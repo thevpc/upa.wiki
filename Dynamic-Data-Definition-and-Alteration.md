@@ -24,7 +24,11 @@ Session s = sm.openSession();
 sm.beginStructureModification();
 Entity entity = sm.getEntity("Client");
 //add Field named "contactName" to the class Client
-entity.addField("contactName", null, null,null, StringType.DEFAULT);
+entity.addField(new DefaultFieldBuilder()
+                .setName("contactName")
+                .addModifier(UserFieldModifier.SUMMARY)
+                .setDataType(TypesFactory.STRING)
+                );
 //commit Definition Transaction
 sm.commitStructureModification();
  
@@ -48,18 +52,18 @@ sm.beginTransaction(TransactionType.REQUIRED);
 sm.persist(c);
  
 //use typeless/unstructured Record to retrieve added fields
-Record found0 = sm.createQueryBuilder(Client.class)
-        .setId(key).getRecord();
+Document found0 = sm.createQueryBuilder(Client.class)
+        .setId(key).getDocument();
 log.info("Found " + found0);
 found0.setString("contactName", "Alia");
  
-Client c2 = entity.getConverter().recordToEntity(found0);
+Client c2 = entity.getConverter().documentToObject(found0);
  
  
 sm.merge(c2);
  
-Record found = sm.createQueryBuilder(Client.class)
-        .setId(key).getRecord();
+Document found = sm.createQueryBuilder(Client.class)
+        .setId(key).getDocument();
  
  
 sm.remove(RemoveOptions.byId(key));
