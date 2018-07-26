@@ -5,6 +5,7 @@ Unstructured Persistence API, referred to as UPA, is a genuine effort to raise p
 1. [Features](Features)
 2. [Getting Started](Getting-Started)
 2. [Queries](Queries)
+2. [UQL Functions](UQL-Functions)
 2. [Model Stucturing](Model-Stucturing)
 2. [Callback System](Callback-System)
 2. [Entity Patterns](Entity-Patterns)
