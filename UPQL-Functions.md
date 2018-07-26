@@ -4,10 +4,10 @@ UPQL Functions are functions that can be used in UPQL Expressions in either Quer
 
 | Function        | Description           |Examples           |
 | ------------- |:-------------| :-------------| 
-| `CurrentDate()`	| define a variable l of 12.5 mm |`CurrentDate()` |
-| `CurrentTime()`	| define a variable l of 12.5 mm |`CurrentTime()`|
-| `CurrentTimestamp()`	| define a variable l of 12.5 mm |`CurrentTimestamp()` |
-| `CurrentUser()`	| define a variable l of 12.5 mm |`CurrentUser()` |
+| `CurrentDate()`	| current date |`CurrentDate()` |
+| `CurrentTime()`	| current time |`CurrentTime()`|
+| `CurrentTimestamp()`	| current date and time |`CurrentTimestamp()` |
+| `CurrentUser()`	| current user |`CurrentUser()` |
 | `DatePart(DatePartType,Date)`	| retreives a part of the date. DatePartType can be TIME, DATE, YEAR, MONTH, MONTHNAME, DAYOFMONTH, DAYOFYEAR, DAYOFWEEK, DAYOFWEEKNAME, HOUR, MINUTE, SECOND, MILLISECOND, DAY, WEEK |`DatePart(YEAR,this.birthDate)` |
 | `DateDiff(DatePartType,Date1,Date2)`	| difference in DateType between Date1 and Date2. DatePartType can be DATE, YEAR, MONTH, DAYOFMONTH, DAYOFYEAR, DAYOFWEEK, DAYOFWEEKNAME, HOUR, MINUTE, SECOND, MILLISECOND, DAY, WEEK|`DateDiff(MINUTE,this.startDate, this.endDate)` |
 | `DateAdd(DatePartType,Count,Date)`	| add Count  DatePartType to Date |`DateAdd(DATE,3,this.lastName)` |
