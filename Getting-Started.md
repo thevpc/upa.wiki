@@ -5,12 +5,12 @@ The very fist thing to do is to create your maven pom.xml and add the following 
 <dependency>
     <groupId>net.vpc.upa</groupId>
     <artifactId>upa-api</artifactId>
-    <version>1.2.0.41</version>
+    <version>1.2.0.48</version>
 </dependency>
 <dependency>
     <groupId>net.vpc.upa</groupId>
     <artifactId>upa-impl</artifactId>
-    <version>1.2.0.41.1</version>
+    <version>1.2.0.48.0</version>
 </dependency>
 ```
 If you are willing to use UPA in a Web application context, perhaps the easiest way to start with is to add the following dependency (note that not other considerations are ever required to distinguish between Web Managed and non Managed contexts.
@@ -61,9 +61,10 @@ The configuration file named "upa.xml" and stored under "/META-INF/upa.xml" (und
 ``` xml
 <?xml version="1.0" encoding="UTF-8"?>
 <upa xmlns="http://github.com/thevpc/upa/upa-1.0.xsd" version="1.0">
+    <scan types="net.vpc.upa.tutorial.**"/>
             <connection>
                 <connectionstring>
-                    derby:embedded//localhost/upatutorial;structure=create;username=me;password=never
+                    derby:embedded://localhost/upatutorial;structure=create;username=me;password=never
                 </connectionstring>
             </connection>
 </upa>
