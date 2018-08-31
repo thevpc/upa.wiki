@@ -13,16 +13,19 @@ The very fist thing to do is to create your maven pom.xml and add the following 
     <version>1.2.0.48.0</version>
 </dependency>
 ```
-If you are willing to use UPA in a Web application context, perhaps the easiest way to start with is to add the following dependency (note that not other considerations are ever required to distinguish between Web Managed and non Managed contexts.
+To get theses jar resolved correctly by maven, one should add the master maven repo for UPA which is :
 
 ```xml
-<dependency>
-    <groupId>net.vpc.upa</groupId>
-    <artifactId>upa-web</artifactId>
-    <version>1.1.0.0.0</version>
-</dependency>
+
+<repositories>
+        <repository>
+            <id>vpc-public-maven</id>
+            <url>https://raw.github.com/thevpc/vpc-public-maven/master</url>
+        </repository>
+</repositories>
 ```
-The third thing you need to add to setup a valid UPA project is your favourite jdbc driver. 'derby' and 'mysql' are supported.
+
+The next thing you need to add to setup a valid UPA project is your favourite jdbc driver. 'derby', 'mysql',"mssqlserver' and 'oracle' are supported.
 
 ```xml
 <!-- if you are in Web Application -->
@@ -35,17 +38,6 @@ The third thing you need to add to setup a valid UPA project is your favourite j
 
 ```
 
-To get theses jar resolved correctly by maven, one should add the master maven repo for UPA which is :
-
-```xml
-
-<repositories>
-        <repository>
-            <id>vpc-public-maven</id>
-            <url>https://raw.github.com/thevpc/vpc-public-maven/master</url>
-        </repository>
-</repositories>
-```
 
 That's it. You have your first project set up.
 
@@ -228,4 +220,21 @@ public List<String> findIdListNames() {
     .createQuery("Select c from Customer c")
     .getIdList();
 }
+``` 
+# WEB Project
+If you are willing to use UPA in a Web application context, perhaps the easiest way to start with is to add the following dependency (note that not other considerations are ever required to distinguish between Web Managed and non Managed contexts.
+[pom.xml]
+```xml
+<dependency>
+    <groupId>net.vpc.upa</groupId>
+    <artifactId>upa-web</artifactId>
+    <version>1.1.0.0.0</version>
+</dependency>
+```
+And add the UPA Context interceptor that handles session managements for each http request 
+[web.xml]
+``` xml
+<listener>
+        <listener-class>net.vpc.upa.web.UPAServletContextListener</listener-class>
+</listener>
 ``` 
